@@ -1,80 +1,117 @@
+
 import 'package:flutter/material.dart';
+import 'namedContainer.dart';
 
 void main() {
-  runApp(const Ziyan());
+  runApp(const MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: Ziyan(),
+  ));
 }
 
 class Ziyan extends StatelessWidget {
   const Ziyan({super.key});
 
-  // One reusable box: change the color, padding, or text for each one
-  Widget _card(Color color, {double padding = 8}) {
-    return Container(
-      color: color,
-      padding: EdgeInsets.all(padding),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Image.asset(
-            'assets/photo.jpeg',
-            width: 40,
-            height: 80,
-            fit: BoxFit.cover,
-          ),
-          const SizedBox(height: 6),
-          const Text("80%"),
-          const SizedBox(height: 6),
-          const Text("Ziyan"),
-        ],
-      ),
-    );
+  void doSomething() {
+    print("Bla bla");
   }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          leading: IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.menu),
-          ),
-          backgroundColor: Colors.blue,
-          title: const Text("Profile"),
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.blue,
+        title: const Text("Profile"),
+        leading: IconButton(
+          icon: const Icon(Icons.menu),
+          onPressed: doSomething,
         ),
-        body: Center(
-          child: Column(
-            children: [
-              const SizedBox(height: 10),
-              const CircleAvatar(
-                radius: 60,
-                backgroundImage: AssetImage('assets/photo.jpeg'),
-              ),
-              const SizedBox(height: 10),
-              const Text(
-                "Ziyan",
-                style: TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.w500,
+      ),
+      body: Column(
+        children: [
+          const SizedBox(height: 30),
+
+          // Profile picture
+          const CircleAvatar(
+            radius: 50,
+            backgroundImage: AssetImage('assets/photo.jpeg'),
+          ),
+
+          const SizedBox(height: 10),
+
+          // Profile name
+          const Text(
+            "Ziyan",
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          const SizedBox(height: 10),
+
+          // Student badge
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 4,
+            ),
+            decoration: BoxDecoration(
+              color: Colors.grey[400],
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.school,
+                  size: 17,
+                  color: Colors.yellow,
                 ),
-              ),
-              Chip(
-                label: const Text("🎓 Student"),
-                backgroundColor: Colors.grey[400],
-              ),
-              const SizedBox(height: 30),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _card(Colors.yellow),
-                  _card(Colors.yellow),
-                  _card(Colors.purpleAccent, padding: 14),
-                  _card(Colors.yellow),
-                ],
-              ),
-            ],
+                SizedBox(width: 4),
+                Text(
+                  "Student",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
+
+          const SizedBox(height: 40),
+
+          // Four reusable blocks
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Block(
+                  title: "Ziyan",
+                  image: "assets/photo.jpeg",
+                  colour: Colors.green,
+                  number: 19,
+                ),
+                Block(
+                  title: "Ziyan",
+                  image: "assets/photo.jpeg",
+                  colour: Colors.green,
+                ),
+                Block(
+                  title: "Ziyan",
+                  image: "assets/photo.jpeg",
+                  colour: Colors.blue,
+                ),
+                Block(
+                  title: "Ziyan",
+                  image: "assets/photo.jpeg",
+                  colour: Colors.purpleAccent,
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
