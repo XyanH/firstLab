@@ -1,0 +1,110 @@
+import 'package:flutter/material.dart';
+import 'namedContainer.dart';
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  void doSomething() {
+    print("Bla bla");
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.blue,
+        title: const Text("Profile"),
+        leading: IconButton(
+          icon: const Icon(Icons.menu),
+          onPressed: doSomething,
+        ),
+      ),
+      body: Column(
+        children: [
+          const SizedBox(height: 30),
+
+          // Profile picture
+          const CircleAvatar(
+            radius: 50,
+            backgroundImage: AssetImage('assets/photo.jpeg'),
+          ),
+
+          const SizedBox(height: 10),
+
+          // Profile name
+          const Text(
+            "Ziyan",
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          const SizedBox(height: 10),
+
+          // Student badge
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 4,
+            ),
+            decoration: BoxDecoration(
+              color: Colors.grey[400],
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.school,
+                  size: 17,
+                  color: Colors.yellow,
+                ),
+                SizedBox(width: 4),
+                Text(
+                  "Student",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 40),
+
+          // Four reusable blocks
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Block(
+                  title: "Ziyan",
+                  image: "assets/photo.jpeg",
+                  colour: Colors.green,
+                  number: 19,
+                ),
+                Block(
+                  title: "Ziyan",
+                  image: "assets/photo.jpeg",
+                  colour: Colors.green,
+                ),
+                Block(
+                  title: "Ziyan",
+                  image: "assets/photo.jpeg",
+                  colour: Colors.blue,
+                ),
+                Block(
+                  title: "Ziyan",
+                  image: "assets/photo.jpeg",
+                  colour: Colors.purpleAccent,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
