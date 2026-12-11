@@ -2,7 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:my_app/namedContainer.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  final bool isDarkMode;
+  final void Function() onToggleTheme;
+
+  const HomePage({
+    super.key,
+    required this.isDarkMode,
+    required this.onToggleTheme,
+  });
 
   void doSomething() {
     print("Bla bla");
@@ -14,6 +21,12 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.blue,
         title: const Text("Profile"),
+        actions: [
+          IconButton(
+            icon: Icon(isDarkMode ? Icons.light_mode : Icons.dark_mode),
+            onPressed: onToggleTheme,
+          ),
+        ],
         leading: IconButton(
           icon: const Icon(Icons.menu),
           onPressed: doSomething,
