@@ -14,6 +14,7 @@ class Ziyan extends StatefulWidget {
 
 class _ZiyanState extends State<Ziyan> {
   ThemeMode _themeMode = ThemeMode.light;
+  int _selectedIndex = 0;
 
   void _toggleTheme() {
     setState(() {
@@ -23,6 +24,25 @@ class _ZiyanState extends State<Ziyan> {
         _themeMode = ThemeMode.light;
       }
     });
+  }
+
+  // keeping track of the index (function using setState)
+  void _onNavigationTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  // private widget for the BottomNavigationBar
+  BottomNavigationBar _bottomNavigationBar() {
+    return BottomNavigationBar(
+      currentIndex: _selectedIndex,
+      onTap: _onNavigationTapped,
+      items: const [
+        BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+        BottomNavigationBarItem(icon: Icon(Icons.star), label: "Favourites"),
+      ],
+    );
   }
 
   @override
@@ -35,6 +55,7 @@ class _ZiyanState extends State<Ziyan> {
       home: HomePage(
         isDarkMode: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,
+        someBar: _bottomNavigationBar(),
       ),
     );
   }

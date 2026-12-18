@@ -5,11 +5,13 @@ import 'package:my_app/components/namedContainer.dart';
 class HomePage extends StatelessWidget {
   final bool isDarkMode;
   final void Function() onToggleTheme;
+  final Widget someBar;
 
   const HomePage({
     super.key,
     required this.isDarkMode,
     required this.onToggleTheme,
+    required this.someBar,
   });
 
   void doSomething() {
@@ -123,6 +125,7 @@ class HomePage extends StatelessWidget {
           ),
         ],
       ),
+      bottomNavigationBar: someBar,
     );
   }
 }
