@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:my_app/screen/home.dart';
 
 void main() {
-  runApp(const Ziyan());
+  runApp(const Hong());
 }
 
-class Ziyan extends StatefulWidget {
-  const Ziyan({super.key});
+class Hong extends StatefulWidget {
+  const Hong({super.key});
 
   @override
-  State<Ziyan> createState() => _ZiyanState();
+  State<Hong> createState() => _HongState();
 }
 
-class _ZiyanState extends State<Ziyan> {
+class _HongState extends State<Hong> {
   ThemeMode _themeMode = ThemeMode.light;
   int _selectedIndex = 0;
 

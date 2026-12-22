@@ -42,14 +42,14 @@ class HomePage extends StatelessWidget {
           // Profile picture
           const CircleAvatar(
             radius: 50,
-            backgroundImage: AssetImage('assets/photo.jpeg'),
+            backgroundImage: AssetImage('assets/me.jpeg'),
           ),
 
           const SizedBox(height: 10),
 
           // Profile name
           const Text(
-            "Ziyan",
+            "Hong",
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -100,24 +100,24 @@ class HomePage extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Block(
-                  title: "Ziyan",
-                  image: "assets/photo.jpeg",
+                  title: "Hong",
+                  image: "assets/me.jpeg",
                   colour: Colors.green,
-                  number: 19,
+                  number: 0,
                 ),
                 Block(
-                  title: "Ziyan",
-                  image: "assets/photo.jpeg",
-                  colour: Colors.green,
+                  title: "Hong",
+                  image: "assets/me.jpeg",
+                  colour: Colors.pinkAccent,
                 ),
                 Block(
-                  title: "Ziyan",
-                  image: "assets/photo.jpeg",
+                  title: "Hong",
+                  image: "assets/me.jpeg",
                   colour: Colors.blue,
                 ),
                 Block(
-                  title: "Ziyan",
-                  image: "assets/photo.jpeg",
+                  title: "Hong",
+                  image: "assets/me.jpeg",
                   colour: Colors.purpleAccent,
                 ),
               ],
